@@ -17,7 +17,7 @@ window = pygame.display.set_mode(
     (window_width, window_height)
 )
 
-pygame.display.set_caption("Ocean Snake")
+pygame.display.set_caption("Hungry Python")
 
 clock = pygame.time.Clock()
 
@@ -28,7 +28,7 @@ BOARD = pygame.Rect(16, 72, 768, 512)
 STEP_MS = round(1000 * SIZE / 150)
 
 
-# Ocean Theme Colors
+# Game Theme Colors
 DEEP = "#031B34"
 BLUE = "#064663"
 MINT = "#64FFDA"
@@ -83,7 +83,7 @@ def make_sounds():
 
         t = i / rate
 
-        # Eating sound - Ting
+        # Eating sound
         if t < 0.4:
 
             wave = (
@@ -99,7 +99,7 @@ def make_sounds():
                 )
             )
 
-        # Snake movement sound - Hiss
+        # Snake movement sound
         noise = random.uniform(-1, 1)
 
         breath = (
@@ -122,8 +122,8 @@ def make_sounds():
 ting, hiss = make_sounds()
 
 
-# Ocean gradient background
-def ocean_background():
+# Blue gradient background
+def game_background():
 
     sea = pygame.Surface(window.get_size())
 
@@ -138,7 +138,7 @@ def ocean_background():
             (0, y), (window_width, y)
         )
 
-    # Underwater lighting
+    # Underwater lighting effect
     light = pygame.Surface(
         sea.get_size(), pygame.SRCALPHA
     )
@@ -297,7 +297,7 @@ def draw_food(x, y, image):
 
 
 # Creating game background
-sea = ocean_background()
+sea = game_background()
 
 board = sea.copy()
 
@@ -365,7 +365,7 @@ def dragon_head(surface, center, forward, radius):
             [point(x, y) for x, y in coords]
         )
 
-    # Draw both sides of dragon head
+    # Draw both sides of the dragon head
     for sign in (-1, 1):
 
         def half(color, coords):
@@ -533,9 +533,7 @@ def dragon_image(centers, heading, radius):
     else:
 
         samples = []
-
         distance = 0
-
         tongues = []
 
         # Creating the internal fire pattern
@@ -607,7 +605,7 @@ def dragon_image(centers, heading, radius):
                 (t, tip, normal * width_at_p * t)
             )
 
-        # Drawing outer glow and black-red skin
+        # Outer glow and black-red skin
         body_colors = [
             (1.55, (255, 42, 8, 14)),
             (1.24, (255, 48, 4, 38)),
@@ -738,13 +736,13 @@ def draw_dragon(centers, heading, radius):
 def logo(y):
 
     text(
-        "OCEAN",
-        title, ICE, 288, y
+        "HUNGRY",
+        title, ICE, 270, y
     )
 
     text(
-        "SNAKE",
-        title, MINT, 512, y
+        "PYTHON",
+        title, MINT, 530, y
     )
 
     # Curved dragon illustration
@@ -937,7 +935,7 @@ def draw_game():
         if direction == (0, 0):
             hint = "WASD or arrows to move"
         else:
-            hint = "OCEAN SNAKE"
+            hint = "HUNGRY PYTHON"
 
         text(
             hint,
