@@ -20,10 +20,13 @@ Hungry Python is a Python game built with Pygame. Guide a snake across the board
    pip install pygame
 
 # Game Instructions
-Use the arrow keys to control the snake's movement:
-↑: Move Up
-↓: Move Down
-←: Move Left
-→: Move Right
+| Key | Action |
+| Any key except ESC | Start Game |
+| W or ↑ | Move Up |
+| S or ↓ | Move Down |
+| A or ← | Move Left |
+| D or → | Move Right |
+| Spacebar | Pause / Resume |
+| ESC | Exit Game |
 Avoid hitting the walls or the snake's body.
 The game ends when a collision occurs.
