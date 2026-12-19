@@ -1,6 +1,6 @@
 # Snake Game in Python 
 
-A classic Snake Game built using Python and the Pygame library. Control the snake, eat food to grow, and avoid collisions to achieve the highest score possible.
+Hungry Python is a Python game built with Pygame. Guide a snake across the board and eat orange orbs. Each orb adds one point and makes the dragon longer. Hitting a wall or your own body ends the game.
 
 ---
 
